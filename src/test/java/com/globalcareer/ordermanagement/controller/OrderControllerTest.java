@@ -66,11 +66,11 @@ class OrderControllerTest {
     void setUp() {
         userRepository.deleteAll();
 
-        authenticatedUser = userRepository.save(User.builder()
-                .email("test@example.com")
-                .password(passwordEncoder.encode("password123"))
-                .role(Role.USER)
-                .build());
+        authenticatedUser = new User();
+        authenticatedUser.setEmail("test@example.com");
+        authenticatedUser.setPassword(passwordEncoder.encode("password123"));
+        authenticatedUser.setRole(Role.USER);
+        authenticatedUser = userRepository.save(authenticatedUser);
 
         validJwtToken = jwtService.generateToken(authenticatedUser);
         productId = UUID.randomUUID();
@@ -78,9 +78,8 @@ class OrderControllerTest {
 
     @Test
     void shouldRejectUnauthenticatedUsers() throws Exception {
-        CreateOrderRequest request = CreateOrderRequest.builder()
-                .productIds(List.of(productId))
-                .build();
+        CreateOrderRequest request = new CreateOrderRequest();
+        request.setProductIds(List.of(productId));
 
         mockMvc.perform(post("/api/v1/orders")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -92,17 +91,15 @@ class OrderControllerTest {
 
     @Test
     void shouldCreateOrderSuccessfully() throws Exception {
-        Order savedOrder = Order.builder()
-                .id(UUID.randomUUID())
-                .user(authenticatedUser)
-                .orderDate(LocalDateTime.of(2026, 6, 6, 12, 0))
-                .totalAmount(new BigDecimal("29.99"))
-                .status(OrderStatus.CONFIRMED)
-                .build();
+        Order savedOrder = new Order();
+        savedOrder.setId(UUID.randomUUID());
+        savedOrder.setUser(authenticatedUser);
+        savedOrder.setOrderDate(LocalDateTime.of(2026, 6, 6, 12, 0));
+        savedOrder.setTotalAmount(new BigDecimal("29.99"));
+        savedOrder.setStatus(OrderStatus.CONFIRMED);
 
-        CreateOrderRequest request = CreateOrderRequest.builder()
-                .productIds(List.of(productId))
-                .build();
+        CreateOrderRequest request = new CreateOrderRequest();
+        request.setProductIds(List.of(productId));
 
         when(orderService.createOrder(eq(authenticatedUser.getId()), anyList()))
                 .thenReturn(savedOrder);

@@ -5,8 +5,8 @@ spring:
    # Database Connection Settings
   datasource:
     url: jdbc:postgresql://localhost:5432/ordermanagement
-    username: postgres
-    password: 197320
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
     # JPA & Hibernate Settings
@@ -27,9 +27,9 @@ spring:
 application:
   security:
     jwt:
-      # This is a 256-bit secure mock key for local development
-      secret-key: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
-      expiration: 86400000 # 1 day in milliseconds
+      # Use environment variable JWT_SECRET_KEY (256-bit required)
+      secret-key: ${JWT_SECRET_KEY}
+      expiration: ${JWT_EXPIRATION:86400000} # 1 day in milliseconds
 
 server:
   port: 8080

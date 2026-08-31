@@ -29,3 +29,15 @@ bin/
 ### Mac OS ###
 .DS_Storetarget/
 .idea/
+
+# Build output
+/target/
+
+# Local environment files
+.env
+.env.*
+
+# IDE files
+.idea/
+.vscode/
+.DS_Store
